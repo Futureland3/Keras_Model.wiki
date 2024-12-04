@@ -220,7 +220,9 @@ A betanítási folyamatot a `main.py` szkript hajtja végre, amely szisztematiku
      * **Y-tengely**: Pontosság vagy veszteség.
      * Két vonal: Egy a betanításhoz, egy a validációhoz.
 
-   ![Betanítási grafikon](https://via.placeholder.com/500x300.png?text=Training+Plot)
+   
+![image](https://github.com/user-attachments/assets/9d3d575e-4e9e-46c2-af4d-a64355df3d0f)
+
 
 8. **Modell mentése**:
    * A betanított modell mentésre kerül a `models/` könyvtárba a következő formátumban:
