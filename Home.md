@@ -1,28 +1,28 @@
-# Documentation for Keras LeNet Model Project
+# Dokumentáció a Keras LeNet Modell Projekthez
 
-## 1. Introduction
+## 1. Bevezetés
 
-### Purpose of the Project
+### A projekt célja
 
-The primary goal of this project is to implement the LeNet neural network architecture for classifying handwritten digits using the EMNIST dataset. This project demonstrates the complete machine learning pipeline, from data preprocessing and model training to evaluation and real-time prediction through a graphical user interface (GUI).
+A projekt elsődleges célja a LeNet neurális hálózat architektúrájának implementálása kézzel írott számjegyek osztályozására az EMNIST adathalmazon. Ez a projekt bemutatja a teljes gépi tanulási folyamatot az adatelőkészítéstől és a modell betanításától a kiértékelésig és valós idejű predikcióig egy grafikus felhasználói felület (GUI) segítségével.
 
-Overview of Tasks
-* Dataset Preparation: Process and transform the EMNIST dataset for model training and testing.
-* Model Training: Train the LeNet model using various configurations of optimizers, learning rates, and epochs.
-* Fine-Tuning: Adapt a pre-trained MNIST model for the EMNIST dataset to improve performance.
-* Evaluation: Assess model performance with metrics and confusion matrices.
-* Interactive Usage: Provide a GUI for drawing and predicting digits.
+Feladatok áttekintése
+* Adatelőkészítés: Az EMNIST adathalmaz feldolgozása és transzformálása a modell betanításához és teszteléséhez.
+* Modell betanítása: A LeNet modell különböző konfigurációkkal történő betanítása (optimalizálók, tanulási ráták, epochok).
+* Finomhangolás: Egy előre betanított MNIST modell adaptálása az EMNIST adathalmazra a teljesítmény javítása érdekében.
+* Kiértékelés: A modell teljesítményének mérése metrikák és zavaró mátrixok alapján.
+* Interaktív használat: Egy GUI biztosítása számjegyek rajzolására és predikciójára.
 
-## 2. System Requirements
+## 2. Rendszerkövetelmények
 
-### Python Version
-Python 3.8 or higher.
-### Required Libraries
-Install dependencies from requirements.txt:
+### Python verzió
+Python 3.8 vagy újabb.
+### Szükséges könyvtárak
+A függőségek telepítése a requirements.txt fájlból:
 
 `pip install -r requirements.txt`
 
-Key dependencies include:
+Főbb függőségek:
 
 * TensorFlow/Keras
 * numpy
@@ -31,370 +31,432 @@ Key dependencies include:
 * seaborn
 * scikit-learn
 * Pillow
-### Hardware Recommendations
-* CPU: A multi-core processor, such as an Intel Core i5 or AMD Ryzen 5, is sufficient for training the given EMNIST dataset and using the GUI. Higher-end CPUs (e.g., Intel Core i7/i9 or AMD Ryzen 7/9) may offer slight performance improvements but are not strictly necessary.
-* GPU: A dedicated GPU with CUDA support is recommended for faster training and evaluation, even with the fixed EMNIST dataset size. Examples include:
-* * NVIDIA GTX 1650 or equivalent for entry-level performance.
-* * NVIDIA RTX 3060 or higher for significantly reduced training time.
-* RAM: At least 8GB is required, with 16GB recommended for smooth multitasking and handling multiple training configurations.
-## 3. File Overview
-### Core Scripts
-* `main.py`: Handles training of the LeNet model with various configurations.
-* `LeNetModel.py`: Defines the architecture and functionality of the LeNet neural network.
-* `process_emnist.py`: Preprocesses the EMNIST dataset (normalization, transformation, and splitting).
-* `fine_tune.py`: Fine-tunes a pre-trained MNIST model for the EMNIST dataset.
-* `model_evaluator.py`: Evaluates trained models and generates performance metrics.
-* `draw_and_predict.py`: Provides a GUI for drawing and predicting handwritten digits.
-* `BaseModel.py`: Abstract base class defining the structure of machine learning models.
-### Data and Outputs
-* `data/independent_test_set/`: Contains preprocessed EMNIST training and testing data.
-* `models/`: Stores trained and fine-tuned models.
-* `plots/`: Includes training/validation plots and confusion matrices.
-### Other Files
-* `README.md`: The starting point for understanding the project. Includes a summary, setup instructions, and usage guidelines.
-* `LICENSE`: Outlines the terms for using, modifying, and distributing the project.
-* `requirements.txt`: Contains the list of Python dependencies required to run the project.Users can install these with: `pip install -r requirements.txt
+### Hardver ajánlások
+* CPU: Többmagos processzor, például Intel Core i5 vagy AMD Ryzen 5 elegendő az EMNIST adathalmaz betanításához és a GUI használatához. Nagyobb teljesítmény érdekében használható i7/i9 vagy Ryzen 7/9.
+* GPU: CUDA támogatással rendelkező dedikált GPU ajánlott a gyorsabb betanításhoz és kiértékeléshez. Példák:
+* * NVIDIA GTX 1650 vagy hasonló belépő szintű teljesítményhez.
+* * NVIDIA RTX 3060 vagy jobb a jelentősen gyorsabb betanításhoz.
+* RAM: Legalább 8 GB ajánlott, 16 GB multitaskinghoz és több konfiguráció kezeléséhez.
+## 3. Fájlok áttekintése
+### Fő szkriptek
+* `main.py`: A LeNet modell különböző konfigurációkkal történő betanítását kezeli.
+* `LeNetModel.py`: Meghatározza a LeNet neurális hálózat architektúráját és működését.
+* `process_emnist.py`: Az EMNIST adathalmaz előfeldolgozását végzi (normalizálás, transzformáció, szétosztás).
+* `fine_tune.py`: Egy előre betanított MNIST modell finomhangolása az EMNIST adathalmazra.
+* `model_evaluator.py`: A betanított modellek kiértékelését és teljesítménymutatók generálását végzi.
+* `draw_and_predict.py`: Egy GUI-t biztosít számjegyek rajzolására és predikciójára.
+* `BaseModel.py`: Absztrakt bázisosztály, amely meghatározza a gépi tanulási modellek struktúráját.
+
+### Adatok és kimenetek
+* `data/independent_test_set/`: Előfeldolgozott EMNIST betanítási és tesztelési adatok.
+* `models/`: Betanított és finomhangolt modellek.
+* `plots/`: Betanítási/validációs grafikonok és zavaró mátrixok.
+
+### Egyéb fájlok
+* `README.md`: A projekt áttekintése, beállítási útmutatók és használati irányelvek.
+* `LICENSE`: A projekt használati, módosítási és terjesztési feltételei.
+* `requirements.txt`: A Python-függőségek listája. Telepítéshez használd a következőt: `pip install -r requirements.txt
 `
-* `.gitignore`: Ensures unnecessary or temporary files (e.g., logs, virtual environment directories) are excluded from version control. Not typically relevant for users.
+* `.gitignore`: Meghatározza a verziókezelésből kizárt fájlokat (pl. naplók, ideiglenes fájlok).
 
-## 4. Dataset Preparation
-###  Processing EMNIST
-The `process_emnist.py` script:
+---
 
-* Loads raw EMNIST data.
-* Normalizes pixel values between 0 and 1.
-* Applies transformations (mirroring, rotation).
-* Splits data into training and test sets.
-* Saves the processed data to the `data/independent_test_set/` directory.
-### Usage
-Run the script:
-`python src/process_emnist.py`
-## 5. Model Architecture
-### LeNet Implementation
-The LeNet architecture, implemented in LeNetModel.py, is a classic convolutional neural network (CNN) designed for image classification tasks. It consists of alternating convolutional and pooling layers followed by fully connected layers to produce class probabilities. This architecture is particularly well-suited for recognizing handwritten digits due to its ability to extract spatial features.
+## 4. Adatelőkészítés
 
-### Explanation of Terms
-1. Filters: 
-* * Represent the number of feature detectors used in a convolutional layer.
-* * Each filter scans the input image and extracts specific features like edges, textures, or patterns.
-* * Example: A layer with 6 filters outputs 6 different feature maps.
-1. Kernel Size:
-* * Refers to the dimensions of the filter (e.g., 5x5).
-* * Smaller kernels focus on fine details, while larger kernels capture broader patterns.
-* * Example: A 5x5 kernel scans 5 pixels wide and 5 pixels tall at a time.
-1. Activation:
-* * A mathematical function applied to the output of a layer to introduce non-linearity.
-* * Common activations include:
-* * * ReLU (Rectified Linear Unit): Outputs the input value if positive; otherwise, outputs 0. Helps models learn complex patterns.
-* * * Softmax: Converts raw scores into probabilities for classification tasks.
-1. Padding:
-* * Dictates how the edges of the input are handled during convolution.
-* * * Same Padding: Adds padding to ensure the output dimensions match the input dimensions.
-* * * Valid Padding: No padding is added, resulting in reduced output dimensions.
-* * Example: Same padding is useful when preserving spatial dimensions is important.
-1. Pool Size:
-* * Refers to the dimensions of the pooling operation (e.g., 2x2).
-* * Pooling reduces the size of feature maps, making computations more efficient and highlighting the most significant features.
-* * Example: A pool size of 2x2 reduces the width and height of the feature map by half
-1. Units: 
-* * The number of neurons in a fully connected layer.
-* * Each unit represents a specific feature or combination of features learned by the model.
-* * Example: 120 units in a layer allow the model to learn 120 distinct patterns or relationships.
+### Az EMNIST feldolgozása
+A `process_emnist.py` szkript:
+* Betölti a nyers EMNIST adatokat.
+* Normalizálja a pixelértékeket (0 és 1 közé).
+* Alkalmaz transzformációkat (tükrözés, forgatás).
+* Szétosztja az adatokat betanítási és tesztelési halmazokra.
+* Elmenti az előfeldolgozott adatokat a `data/independent_test_set/` könyvtárba.
 
-### Layer Details with Explanations
-1. Input Layer:
-* Shape: (28, 28, 1)
-* Accepts 28x28 grayscale images where each pixel is normalized.
-* Purpose: Acts as the entry point for the dataset.
-2. First Convolutional Layer:
-* Filters: 6
-* Kernel Size: (5, 5)
-* Activation: ReLU
-* Padding: Same
-* Purpose: Extracts basic features (e.g., edges) by convolving filters over the input image.
-3. First Pooling Layer:
-* Pool Size: (2, 2)
-* Purpose: Reduces spatial dimensions by summarizing nearby pixel values, improving efficiency and reducing sensitivity to small translations in the image.
-4. Second Convolutional Layer:
-* Filters: 16
-* Kernel Size: (5, 5)
-* Activation: ReLU
-* Padding: Valid
-* Purpose: Captures more complex features like textures or shapes.
-5. Second Pooling Layer:
-* Pool Size: (2, 2)
-* Purpose: Further reduces spatial dimensions while retaining key features.
-6. Flatten Layer:
-* Converts the 2D feature maps into a 1D vector.
-* Purpose: Prepares the data for fully connected layers, which require a 1D input.
-7. First Fully Connected Layer:
-* Units: 120
-* Activation: ReLU
-* Purpose: Combines extracted features into meaningful patterns.
-8. Second Fully Connected Layer:
-* Units: 84
-* Activation: ReLU
-* Purpose: Refines learned patterns, reducing dimensionality while preserving discriminative features.
-9. Output Layer:
-* Units: 10 (number of digit classes)
-* Activation: Softmax
-* Purpose: Outputs probabilities for each digit class, allowing the model to make predictions.
+### Használat
+Futtasd a következő parancsot:
+`python -m src.process_emnist.py`
 
-## 6. Training
-The training process is executed through the `main.py` script, which systematically explores various configurations of hyperparameters such as optimizers, learning rates, and epochs. Below are the detailed steps involved in the training phase:
-### Steps
-1. Data Loading and Preprocessing:
+---
 
-* The script begins by loading the MNIST dataset, which is already preprocessed to include:
-* * Training data: 60,000 images of handwritten digits (28x28 grayscale).
-* * Test data: 10,000 images for evaluation.
-* Data is normalized to scale pixel values between 0 and 1 for efficient training.
-2. Creating Necessary Directories:
+## 5. Modellarchitektúra
 
-* The script ensures the existence of the following directories to store outputs:
-* * `models/` for saving trained models.
-* * `plots/` for saving visualizations like training curves and confusion matrices.
-3. Hyperparameter Configuration:
+### LeNet implementáció
+A LeNet architektúra, amelyet a `LeNetModel.py` tartalmaz, egy klasszikus konvolúciós neurális hálózat (CNN), amelyet képklasszifikációs feladatokra terveztek. Az architektúra váltakozó konvolúciós és pooling rétegekből, majd teljesen összekapcsolt rétegekből áll, amelyek osztályvalószínűségeket produkálnak. Ez az architektúra különösen jól alkalmazható kézzel írott számjegyek felismerésére, mivel képes térbeli jellemzők kinyerésére.
 
-* The script iterates through combinations of:
-* *  Optimizers: Adam, SGD, RMSprop.
-* * Learning Rates: 0.01, 0.001, 0.0001.
-* * Epochs: 5, 10.
-* This results in multiple configurations, each training a unique model.
-4. Model Building:
+### Fogalmak magyarázata
+1. **Szűrők (Filters)**:
+   * Az egyes konvolúciós rétegekben használt jellemződetektorok száma.
+   * Minden szűrő beolvassa a bemeneti képet, és jellemzőket (pl. éleket, textúrákat) nyer ki.
+   * Példa: Egy 6 szűrővel rendelkező réteg 6 különböző jellemzőtérképet hoz létre.
 
-* For each configuration, a new instance of the LeNet model is created using the LeNetModel class.
-* The model architecture is initialized with:
-* * Input layer dimensions of 28x28x1.
-* * Output layer with 10 units (corresponding to 10 digit classes).
-5. Model Compilation:
+2. **Kernel méret (Kernel Size)**:
+   * A szűrő dimenzióját határozza meg (pl. 5x5).
+   * A kisebb kernelek finom részletekre, míg a nagyobbak szélesebb mintákra összpontosítanak.
+   * Példa: Egy 5x5 kernel egyszerre 5 pixelt széles és 5 pixelt magas területet vizsgál.
 
-* The model is compiled with:
-* * The specified optimizer and learning rate.
-* * Loss function: `sparse_categorical_crossentropy` (for multi-class classification).
-* * Evaluation metric: `accuracy`.
-6. Training the Model:
+3. **Aktiváció (Activation)**:
+   * Egy matematikai függvény, amelyet a réteg kimenetére alkalmaznak a nem-linearitás bevezetésére.
+   * Gyakori aktivációk:
+     * **ReLU (Rectified Linear Unit)**: Pozitív bemeneti értékeket ad vissza; negatívokat nullára állít.
+     * **Softmax**: A nyers pontszámokat osztályvalószínűségekké alakítja.
 
-* Each configuration is trained on the MNIST dataset with the following parameters:
-* * Batch size: 32 (number of samples processed before updating model weights).
-* * Validation set: The test data is used to monitor the model's performance during training.
-* Training outputs include:
-* * Training accuracy and loss.
-* * Validation accuracy and loss.
-7. Saving Training Plots:
+4. **Kitöltés (Padding)**:
+   * Meghatározza, hogyan kezeljük a bemenet széleit a konvolúció során.
+     * **Same Padding**: Kitöltést alkalmaz, hogy a kimenet dimenziói megegyezzenek a bemenet dimenzióival.
+     * **Valid Padding**: Nem alkalmaz kitöltést, így a kimenet dimenziói csökkennek.
+   * Példa: A "same padding" hasznos, ha a térbeli dimenziók megőrzése fontos.
 
-* After training, a plot of accuracy and loss curves over epochs is generated and saved in `plots/`:
-* * Training accuracy vs. validation accuracy shows the model's learning behavior.
-* * Training loss vs. validation loss helps identify potential overfitting or underfitting.
-Example Plot:
+5. **Pool méret (Pool Size)**:
+   * A pooling művelet dimenziója (pl. 2x2).
+   * A pooling csökkenti a jellemzőtérképek méretét, így hatékonyabbá teszi a számításokat, miközben a legfontosabb jellemzőket kiemeli.
+   * Példa: Egy 2x2-es pooling a szélességet és a magasságot is felére csökkenti.
 
-* X-axis: Number of epochs.
-* Y-axis: Accuracy (or loss).
-* Two lines: One for training and one for validation metrics.
+6. **Egységek (Units)**:
+   * A teljesen összekapcsolt réteg neuronainak száma.
+   * Minden egység egy adott jellemzőt vagy azok kombinációját képviseli.
+   * Példa: Egy 120 egységgel rendelkező réteg 120 különböző mintázatot tanul meg.
 
-![training_plot_Adam_lr0 01_epochs10](https://github.com/user-attachments/assets/006e4dc5-a6b5-4c84-9e53-8b5b691a7e59)
+### Rétegek részletezése magyarázatokkal
+1. **Bemeneti réteg**:
+   * **Méret**: (28, 28, 1)
+   * 28x28-as szürkeárnyalatos képeket fogad, ahol minden pixel normalizált.
+   * **Cél**: A bemeneti adathalmaz belépési pontja.
+
+2. **Első konvolúciós réteg**:
+   * **Szűrők**: 6
+   * **Kernel méret**: (5, 5)
+   * **Aktiváció**: ReLU
+   * **Kitöltés**: Same
+   * **Cél**: Alapvető jellemzők kinyerése (pl. élek).
+
+3. **Első pooling réteg**:
+   * **Pool méret**: (2, 2)
+   * **Cél**: A térbeli dimenziók csökkentése, miközben megőrzi a legfontosabb jellemzőket.
+
+4. **Második konvolúciós réteg**:
+   * **Szűrők**: 16
+   * **Kernel méret**: (5, 5)
+   * **Aktiváció**: ReLU
+   * **Kitöltés**: Valid
+   * **Cél**: Összetettebb jellemzők, mint textúrák vagy formák kinyerése.
+
+5. **Második pooling réteg**:
+   * **Pool méret**: (2, 2)
+   * **Cél**: A jellemzők további tömörítése.
+
+6. **Lapítási réteg (Flatten)**:
+   * A 2D-s jellemzőtérképeket 1D-s vektorrá alakítja.
+   * **Cél**: Az adatok előkészítése a teljesen összekapcsolt rétegek számára.
+
+7. **Első teljesen összekapcsolt réteg**:
+   * **Egységek**: 120
+   * **Aktiváció**: ReLU
+   * **Cél**: A kinyert jellemzők kombinálása mintázatokba.
+
+8. **Második teljesen összekapcsolt réteg**:
+   * **Egységek**: 84
+   * **Aktiváció**: ReLU
+   * **Cél**: A tanult mintázatok finomítása.
+
+9. **Kimeneti réteg**:
+   * **Egységek**: 10 (az osztályok száma).
+   * **Aktiváció**: Softmax
+   * **Cél**: Osztályvalószínűségek előállítása.
+
+---
+
+Folytassam a **6. Betanítás** szakaszával ugyanezen formázásban?
+
+## 6. Betanítás
+
+A betanítási folyamatot a `main.py` szkript hajtja végre, amely szisztematikusan teszteli a hiperparaméterek különböző konfigurációit, például az optimalizálókat, tanulási rátákat és epochok számát. Az alábbiakban részletezzük a betanítási szakasz lépéseit.
+
+### Lépések
+
+1. **Adatok betöltése és előfeldolgozása**:
+   * A szkript az MNIST adathalmazzal kezd, amely már előfeldolgozott formában érhető el:
+     * **Betanító adatok**: 60 000 kézzel írott számjegy (28x28 szürkeárnyalatos képek).
+     * **Teszt adatok**: 10 000 kép az értékeléshez.
+   * Az adatok normalizálva vannak, így a pixelértékek 0 és 1 közé esnek, ami hatékonyabbá teszi a betanítást.
+
+2. **Szükséges könyvtárak létrehozása**:
+   * A szkript biztosítja az alábbi könyvtárak meglétét a kimenetek tárolására:
+     * **`models/`**: A betanított modellek tárolására.
+     * **`plots/`**: A vizualizációk (pl. betanítási görbék, zavaró mátrixok) tárolására.
+
+3. **Hiperparaméterek konfigurálása**:
+   * A szkript az alábbi kombinációkat teszteli:
+     * **Optimalizálók**: Adam, SGD, RMSprop.
+     * **Tanulási ráták**: 0.01, 0.001, 0.0001.
+     * **Epochok száma**: 5, 10.
+   * Ez több konfigurációt eredményez, ahol minden egyedi modell betanításra kerül.
+
+4. **Modell felépítése**:
+   * Minden konfigurációhoz egy új LeNet modell példányt hoz létre a `LeNetModel` osztály segítségével.
+   * A modell architektúrája:
+     * **Bemeneti réteg**: Méret: 28x28x1.
+     * **Kimeneti réteg**: 10 egység (a 10 számjegyosztályhoz).
+
+5. **Modell összeállítása**:
+   * A modell a következőkkel kerül összeállításra:
+     * **Optimalizáló**: Az adott konfigurációban meghatározott optimalizáló és tanulási ráta.
+     * **Veszteségfüggvény**: `sparse_categorical_crossentropy` (többosztályos klasszifikációhoz).
+     * **Metrika**: `accuracy`.
+
+6. **Modell betanítása**:
+   * Az egyes konfigurációk a következő paraméterekkel kerülnek betanításra:
+     * **Batch méret**: 32 (minta száma az egyes súlyfrissítések előtt).
+     * **Validációs adathalmaz**: A tesztadatok a modell teljesítményének monitorozására szolgálnak.
+   * A betanítási folyamat eredményei:
+     * **Betanítási pontosság és veszteség**.
+     * **Validációs pontosság és veszteség**.
+
+7. **Betanítási grafikonok mentése**:
+   * A betanítás után a pontossági és veszteségi görbék generálásra és mentésre kerülnek a `plots/` könyvtárba:
+     * **Pontosság (accuracy)** és **veszteség (loss)** az epochok során:
+       * Segít megérteni, hogyan tanul a modell.
+       * A validációs és betanítási görbék közötti különbség megmutatja az esetleges túltanulást vagy alultanulást.
+   * Példa grafikon:
+     * **X-tengely**: Epochok száma.
+     * **Y-tengely**: Pontosság vagy veszteség.
+     * Két vonal: Egy a betanításhoz, egy a validációhoz.
+
+   ![Betanítási grafikon](https://via.placeholder.com/500x300.png?text=Training+Plot)
+
+8. **Modell mentése**:
+   * A betanított modell mentésre kerül a `models/` könyvtárba a következő formátumban:
+     ```
+     lenet_<optimalizáló>_lr<tanulási_ráta>_epochs<epochok_száma>.h5
+     ```
+     Példa: `lenet_Adam_lr0.001_epochs10.h5`.
+
+9. **Értékelés**:
+   * A betanítás után a modell értékelésre kerül a tesztadathalmazon, az alábbi metrikák alapján:
+     * **Teszt pontosság**.
+     * **Teszt veszteség**.
+   * Az eredmények táblázatos formában kerülnek tárolásra az összes konfigurációhoz.
+
+10. **Confusion mátrix generálása**:
+   * A teszthalmazon végzett predikciók alapján zavaró mátrix generálódik:
+     * **Sorok**: Valós címkék.
+     * **Oszlopok**: Modell által előrejelzett címkék.
+   * Mentés a `plots/` könyvtárba a következő formátumban:
+     ```
+     confusion_matrix_<optimalizáló>_lr<tanulási_ráta>_epochs<epochok_száma>.png
+     ```
+     Példa:
+     
+![image](https://github.com/user-attachments/assets/6808b8ad-1413-477d-847e-5809b2eb7402)
 
 
-8. Saving the Model:
+11. **Eredmények naplózása**:
+   * A betanítási és értékelési eredmények összefoglalása CSV fájlban:
+     * **Fájl**: `plots/results_summary.csv`.
+     * **Oszlopok**: Optimalizáló, tanulási ráta, epochok száma, teszt pontosság, teszt veszteség.
 
-* The trained model is saved in models/ using the filename format:
+---
 
-`lenet_<optimizer>_lr<rate>_epochs<epoch>.h5`
-Example: `lenet_Adam_lr0.001_epochs10.h5.`
-9. Evaluation:
+## Konfigurációk
 
-* After training, the model is evaluated on the test data to compute:
-* * Test accuracy.
-* * Test loss.
-* The results are stored in a table for comparison across configurations.
-10. Generating Confusion Matrix:
+### Optimalizálók
+* **Mi az az optimalizáló?** Az optimalizáló egy algoritmus, amely a neurális hálózat súlyait igazítja a betanítás során, hogy minimalizálja a veszteségfüggvényt (a hibát mérő mutató). Különböző optimalizálók eltérő stratégiákat alkalmaznak a hatékonyság és a konvergencia sebességének javítására.
 
-* Predictions are made on the test dataset.
-* A confusion matrix is generated to analyze the model’s performance:
-* * Rows: True labels.
-* * Columns: Predicted labels.
-* Saved in `plots/` with filenames like:
+#### Használt optimalizálók:
+1. **Adam (Adaptive Moment Estimation)**:
+   * Kombinálja a momentum (a konvergencia gyorsítása) és az RMSprop (adaptív tanulási ráták) előnyeit.
+   * Hatékony nagy adathalmazokkal és zajos gradienssel.
+   * Általános célokra ideális, és minimális hangolás mellett is jól teljesít.
 
-`confusion_matrix_<optimizer>_lr<rate>_epochs<epoch>.png`
-Example Confusion Matrix:
+2. **SGD (Stochastic Gradient Descent)**:
+   * Kisméretű adatcsomagokkal inkrementálisan frissíti a súlyokat.
+   * Egyszerű és hatékony kis adathalmazok vagy kevés jellemző esetén.
+   * Pontos tanulási ráták és momentum beállításokat igényelhet.
 
-![confusion_matrix_lenet_Adam_lr0 001_epochs10](https://github.com/user-attachments/assets/41541bf2-b0ae-44e7-b9a0-d63337fc5788)
+3. **RMSprop (Root Mean Square Propagation)**:
+   * Dinamikusan igazítja a tanulási rátát az utóbbi súlyfrissítések alapján.
+   * Stabilizálja a betanítást azáltal, hogy megakadályozza a nagy oszcillációkat a tanulási folyamatban.
+   * Hasznos nem stacionárius problémák esetén, például idősoroknál vagy változó gradiensek esetén.
 
+---
 
-11. Results Logging:
+### Tanulási ráták
+* **Mi az a tanulási ráta?** A tanulási ráta határozza meg a súlyfrissítések lépésméretét a betanítás során. Meghatározza, hogy a modell milyen gyorsan vagy lassan konvergál az optimális súlyok felé.
 
-* Training and evaluation results for all configurations are logged in a CSV file:
-* * results_summary.csv in plots/.
-* * Columns include optimizer, learning rate, epochs, test accuracy, and test loss.
+#### Tanulási ráták típusai:
+1. **Magas tanulási ráták (pl. 0.01)**:
+   * Gyorsabb konvergenciát tesznek lehetővé.
+   * **Kockázat**: Túlléphetik az optimális megoldást, ami instabilitáshoz vezethet.
 
-***
+2. **Alacsony tanulási ráták (pl. 0.0001)**:
+   * Precíz és stabil konvergenciát biztosítanak.
+   * **Kockázat**: Jelentősen hosszabb időt vehet igénybe a modell betanítása.
 
-## Configurations
-### Optimizers
-* What is an Optimizer? An optimizer is an algorithm that adjusts the weights of a neural network during training to minimize the loss function (a measure of error). Different optimizers use various strategies to improve the efficiency and speed of convergence.
-* Types of Optimizers Used:
-1. Adam (Adaptive Moment Estimation):
-* * Combines the benefits of momentum (accelerating convergence) and RMSprop (adaptive learning rates).
-* * Efficient for large datasets and noisy gradients.
-* * Ideal for general-purpose use and performs well with minimal tuning.
-2. SGD (Stochastic Gradient Descent):
-* * Updates weights incrementally using small batches of data.
-* * Simple and effective for small datasets or cases with fewer features.
-* * May require careful tuning of learning rate and momentum.
-3. RMSprop (Root Mean Square Propagation):
-* * Adjusts the learning rate dynamically based on recent weight updates.
-* * Stabilizes training by preventing large oscillations in the learning process.
-* * Useful for non-stationary problems like time-series data or when gradients vary widely.
+3. **Közepes tanulási ráták (pl. 0.001)**:
+   * Gyakran jó kiindulópont az egyensúly eléréséhez a sebesség és stabilitás között.
 
-### Learning Rates
-* What is Learning Rate? The learning rate controls the step size in weight updates during training. It determines how quickly or slowly a model converges toward the optimal weights.
+---
 
-* Types of Learning Rates:
+### Epochok
+* **Mi az az epoch?** Egy epoch az adathalmaz teljes átfutását jelenti. Az epoch során a modell minden mintát feldolgoz az adathalmazból, és a veszteségfüggvény alapján frissíti a súlyokat.
 
-1. High Learning Rates (e.g., 0.01):
-* Enable faster convergence.
-* Risk: Can overshoot the optimal solution, leading to instability.
-2. Low Learning Rates (e.g., 0.0001):
-* Allow precise and stable convergence.
-* Risk: May take much longer to train the model.
-3. Medium Learning Rates (e.g., 0.001):
-* Often a good starting point for balanced speed and stability.
-### Epochs
-* What is an Epoch? An epoch is one complete pass through the entire training dataset. During an epoch, the model processes every sample in the dataset, updating its weights based on the gradients calculated from the loss function.
+#### Miért használunk több epochot?
+* Több epoch lehetővé teszi, hogy a modell megtanulja és finomítsa az adatok megértését.
+* Egyetlen epoch nem biztos, hogy elegendő frissítést biztosít a minták felismeréséhez.
 
-* Why are Multiple Epochs Used?
+#### Kompromisszumok:
+1. **Rövid epochok (pl. 5)**:
+   * Hasznos gyors kísérletekhez vagy különböző konfigurációk teszteléséhez.
+   * **Kockázat**: Alultanuláshoz vezethet (nem tanul eleget az adatból).
 
-* * Training over multiple epochs allows the model to learn and refine its understanding of the data.
-* * A single epoch may not provide sufficient updates for the model to capture patterns.
-* Trade-offs:
+2. **Hosszú epochok (pl. 10)**:
+   * Lehetővé teszik az alaposabb betanítást, ami javítja a pontosságot.
+   * **Kockázat**: Túltanuláshoz vezethet (az adathalmaz memorizálása az általánosítás helyett).
 
-* 1. Short Epochs (e.g., 5):
-* * * Useful for quick experiments or when testing different configurations.
-* * * Risk: May lead to underfitting (not learning enough from the data).
-* 2. Long Epochs (e.g., 10):
-* * * Allow more complete training, improving accuracy.
-* * * Risk: May lead to overfitting (memorizing the training data instead of generalizing).
+---
 
-### Running the Script
+### A szkript futtatása
+Használd a következő parancsot a szkript futtatásához:
+
 `python -m src.main`
 
-## 7. Fine-Tuning
-### Script: `fine_tune.py`
-The fine_tune.py script refines a pre-trained MNIST model to adapt it for the EMNIST dataset. Fine-tuning allows the model to leverage learned features from the MNIST dataset while specializing for the slightly different EMNIST data.
-### Purpose
-1. Transfer Learning:
+## 7. Finomhangolás
 
-* Reuses features learned by the pre-trained MNIST model to speed up training on EMNIST.
-* Helps the model generalize better with less data by leveraging pre-existing knowledge.
-2. Freezing Layers:
+### Szkript: `fine_tune.py`
+A `fine_tune.py` szkript egy előre betanított MNIST modellt finomhangol az EMNIST adathalmazra. A finomhangolás lehetővé teszi, hogy a modell az MNIST adathalmazon tanult jellemzőket felhasználva gyorsabban és hatékonyabban specializálódjon az EMNIST adatokra.
 
-* The initial layers of the pre-trained model (which capture generic features like edges and shapes) are frozen. This prevents these layers from being retrained unnecessarily.
-* Only the later layers, which specialize in task-specific features, are updated.
-3. Updating the Output Layer:
+### Cél
+1. **Transzfer tanulás (Transfer Learning)**:
+   * Újrahasznosítja az MNIST modell által tanult jellemzőket, így gyorsítja az EMNIST-en történő betanítást.
+   * Segít a modellnek kevesebb adattal is általánosítani.
 
-* The original output layer (trained for 10 digit classes) is replaced with a new output layer to adapt to the EMNIST dataset’s requirements.
+2. **Rétegek befagyasztása**:
+   * Az előre betanított modell kezdeti rétegei, amelyek általános jellemzőket tanulnak (pl. élek, formák), befagyasztásra kerülnek.
+   * Csak a későbbi rétegek, amelyek a specifikus jellemzőkre specializálódnak, kerülnek frissítésre.
 
-### Detailed Process
-1. Load Pre-Trained Model:
+3. **Kimeneti réteg frissítése**:
+   * Az eredeti kimeneti réteg (10 osztály az MNIST-hez) helyett egy új kimeneti réteg kerül hozzáadásra az EMNIST-hez (szintén 10 osztály).
 
-* * The script begins by loading a pre-trained model from the models/ directory. This model is assumed to have been trained on the MNIST dataset.
-2. Freeze Initial Layers:
+---
 
-* * All layers except the last four are frozen. This means their weights remain unchanged during the fine-tuning process.
-3. Modify the Output Layer:
+### Részletes folyamat
+1. **Előre betanított modell betöltése**:
+   * A szkript betölti a `models/` könyvtárban található előre betanított modellt.
+   * Ez a modell feltételezhetően az MNIST adathalmazon került betanításra.
 
-* * The original output layer is replaced with a new dense layer:
-* * * Units: 10 (corresponding to the 10 digit classes in EMNIST).
-* * * Activation: Softmax (for multi-class classification).
-4. Compile the Modified Model:
+2. **Kezdeti rétegek befagyasztása**:
+   * Az összes réteg, kivéve az utolsó négyet, befagyasztásra kerül, így súlyuk nem változik a finomhangolás során.
 
-* * The model is compiled with:
-* * * Optimizer: Adam, with a reduced learning rate (1e-4) for fine-tuning.
-* * * Loss Function: sparse_categorical_crossentropy.
-* * * Metrics: Accuracy.
-5. Train the Fine-Tuned Model:
+3. **Kimeneti réteg módosítása**:
+   * Az eredeti kimeneti réteg helyett egy új `Dense` réteg kerül hozzáadásra:
+     * **Egységek**: 10 (az EMNIST számjegyosztályaihoz).
+     * **Aktiváció**: Softmax (többosztályos klasszifikációhoz).
 
-* * The modified model is trained on the EMNIST dataset.
-* * Training parameters:
-* * * Epochs: Default is 15 (adjustable).
-* * * Batch Size: 32.
-* * Outputs:
-* * * Training and validation accuracy and loss over epochs.
-* * * A fine-tuned model saved in the models/ directory.
-6. Evaluate the Model:
+4. **Modell összeállítása**:
+   * Az újonnan módosított modell összeállítása:
+     * **Optimalizáló**: Adam, alacsony tanulási rátával (1e-4) a finomhangoláshoz.
+     * **Veszteségfüggvény**: `sparse_categorical_crossentropy`.
+     * **Metrika**: Pontosság.
 
-* * After training, the fine-tuned model is evaluated on the EMNIST test set to measure its accuracy and loss.
-7. Visualize Results:
+5. **Finomhangolt modell betanítása**:
+   * A módosított modell betanítása az EMNIST adathalmazon az alábbi paraméterekkel:
+     * **Epochok száma**: Alapértelmezés szerint 15 (állítható).
+     * **Batch méret**: 32.
+   * Kimenetek:
+     * Betanítási és validációs pontosság és veszteség az epochok során.
+     * A finomhangolt modell mentése a `models/` könyvtárba.
 
-* * A training plot (accuracy and loss over epochs) is generated and displayed, helping users analyze the model’s performance during fine-tuning.
-### Usage
+6. **Modell kiértékelése**:
+   * A finomhangolt modell kiértékelése az EMNIST teszthalmazon.
+   * Az értékelés eredményei:
+     * Teszt pontosság.
+     * Teszt veszteség.
+
+7. **Eredmények vizualizálása**:
+   * Egy grafikon készül a betanítási és validációs pontosságok/veszteségek alakulásáról az epochok során.
+   * Ez segít a felhasználóknak elemezni a finomhangolás teljesítményét.
+
+---
+
+### Használat
+A szkript futtatásához használd a következő parancsot:
+
 `python -m src.fine_tune`
 
-## 8. Evaluation
-The` model_evaluator.py` script systematically evaluates all trained models stored in the `models/` directory, providing performance metrics and diagnostic tools like confusion matrices to help understand how well the models classify digits.
+---
 
-### Purpose
-1. Automated Evaluation:
+## 8. Kiértékelés
 
-* Evaluates all trained models in the `models/` directory without requiring manual intervention.
-* Identifies the best-performing model based on accuracy.
-2. Diagnostic Analysis:
+A `model_evaluator.py` szkript szisztematikusan kiértékeli az összes betanított modellt, amelyek a `models/` könyvtárban találhatók. A kiértékelés teljesítménymutatókat (pl. pontosság, veszteség) és diagnosztikai eszközöket (pl. zavaró mátrixok) generál, amelyek segítenek megérteni, hogyan osztályozza a modell a számjegyeket.
 
-* Generates confusion matrices to visualize classification performance.
-* Highlights patterns of correct and incorrect predictions.
-3. Summary Reporting:
+### Cél
+1. **Automatizált kiértékelés**:
+   * Az összes betanított modell kiértékelése emberi beavatkozás nélkül.
+   * A legjobban teljesítő modell azonosítása pontosság alapján.
 
-* Saves evaluation metrics (e.g., accuracy and loss) for each model in a structured CSV file for easy comparison.
-### Steps
-1. Load Test Dataset:
+2. **Diagnosztikai elemzés**:
+   * Zavaró mátrixok generálása az osztályozási teljesítmény vizualizálásához.
+   * Helyes és helytelen predikciók mintázatainak kiemelése.
 
-* The script begins by loading the preprocessed EMNIST test set (`x_test_emnist.npy` and `y_test_emnist.npy`) from the `data/independent_test_set/` directory.
-* Ensures the test images are reshaped to match the input dimensions of the models (28x28x1).
-2. Iterate Through Models:
+3. **Összefoglaló jelentés**:
+   * Az értékelési mutatók (pl. pontosság és veszteség) mentése egy strukturált CSV fájlba az egyszerű összehasonlítás érdekében.
 
-* For every `.h5` file in the `models/` directory:
-* * The script loads the saved model using TensorFlow’s `load_model()` function.
-* * The model’s weights and architecture are restored.
-3. Evaluate Each Model:
+---
 
-* For each model, the script computes:
-* * Test Loss: Indicates how well the model performs on unseen data. Lower values are better.
-* * Test Accuracy: Represents the percentage of correctly classified samples.
-* These metrics are printed to the console for real-time feedback.
-4. Generate Predictions:
+### Lépések
+1. **Tesztadatok betöltése**:
+   * A szkript betölti az előfeldolgozott EMNIST teszthalmazt (`x_test_emnist.npy` és `y_test_emnist.npy`) a `data/independent_test_set/` könyvtárból.
+   * Biztosítja, hogy a tesztképek alakja megfeleljen a modellek bemeneti követelményeinek (28x28x1).
 
-* The model predicts the labels for the test dataset.
-* The predicted labels are compared to the true labels (`y_test`) to calculate a confusion matrix.
-5. Save Confusion Matrices:
+2. **Modellek iterálása**:
+   * Az összes `.h5` fájlra a `models/` könyvtárban:
+     * A szkript betölti a mentett modellt a TensorFlow `load_model()` függvényével.
+     * A modell súlyai és architektúrája visszaállításra kerül.
 
-* Confusion matrices are visualized using a heatmap (Seaborn library).
-* Each matrix is saved in the `plots/` directory with a descriptive filename:
-* * Example: `confusion_matrix_lenet_Adam_lr0.001_epochs10.png`.
-6. Log Results:
+3. **Minden modell kiértékelése**:
+   * A szkript kiszámítja az alábbiakat minden modellre:
+     * **Teszt veszteség**: A modell teljesítményének mutatója új adatokon. Minél alacsonyabb, annál jobb.
+     * **Teszt pontosság**: A helyesen osztályozott minták aránya.
+   * Ezek a mutatók valós időben jelennek meg a konzolon.
 
-* The script logs the loss and accuracy for each model in a CSV file:
-* * File:` plots/evaluation_results.csv`.
-* * Columns: `Model Name`, `Test Loss`, `Test Accuracy`.
-7. Identify the Best Model:
+4. **Predikciók generálása**:
+   * A modell predikciókat végez a teszthalmazon.
+   * A predikált címkék és a valódi címkék összehasonlításával zavaró mátrix készül.
 
-* The script identifies the model with the highest accuracy.
-* Saves the name and path of the best model in a text file:
-* * File: `models/best_model.txt`.
-### Usage
-Run the evaluation script as follows:
+5. **Zavaró mátrixok mentése**:
+   * A zavaró mátrixok vizualizálása hőtérképpel (Seaborn könyvtár).
+   * Minden mátrix mentésre kerül a `plots/` könyvtárba leíró fájlnévvel:
+     ```
+     confusion_matrix_<model_name>.png
+     ```
 
+6. **Eredmények naplózása**:
+   * Az egyes modellek veszteség- és pontosságértékei naplózva vannak egy CSV fájlba:
+     * **Fájl**: `plots/evaluation_results.csv`.
+     * **Oszlopok**: `Model Name`, `Test Loss`, `Test Accuracy`.
+
+7. **Legjobb modell azonosítása**:
+   * A szkript azonosítja a legmagasabb pontosságot elérő modellt.
+   * A legjobb modell neve és elérési útja mentésre kerül egy szövegfájlba:
+     ```
+     models/best_model.txt
+     ```
+
+---
+
+### Használat
+Futtasd a kiértékelési szkriptet a következő parancsal:
 `python -m src.model_evaluator.`
-No additional arguments are required, as the script automatically scans the models/ directory for .h5 files and evaluates each model.
+A szkript automatikusan beolvassa a `models/` könyvtárban található `.h5` fájlokat, és kiértékeli azokat.
 
-### Outputs
-1. Evaluation Summary:
+### Kimenetek
+
+1. **Kiértékelési összefoglaló**:
 
 * CSV File: `plots/evaluation_results.csv`.
-* Columns include:
-* * `Model Name`
-* * `Test Loss`
-* * `Test Accuracy`
-* Example:
+* Az oszlopok a következőket tartalmazzák:
+* * `Model Name`: A modell neve, amely tartalmazza az optimalizáló, tanulási ráta és epoch információkat.
+* * `Test Loss`: A modell által elért hibamérték a tesztelési adatokon.
+* * `Test Accuracy`: A modell pontossága a tesztkészleten, százalékos formában kifejezve.
+* Példa:
 <html xmlns:v="urn:schemas-microsoft-com:vml"
 xmlns:o="urn:schemas-microsoft-com:office:office"
 xmlns:x="urn:schemas-microsoft-com:office:excel"
@@ -442,86 +504,105 @@ lenet_SGD_lr0.01_epochs5.h5 | 0.69168514 | 0.826874971
 </html>
 
 
-2. Confusion Matrices:
+2. Confusion Mátrixok:
 
-* Heatmap visualizations saved in `plots/`.
-* Filename format: `confusion_matrix_<model_name>.png`
+* Hőtérkép vizualizációk mentve a `plots/` könyvtárba.
+* Fájlnév formátuma: `confusion_matrix_<model_name>.png`
 
-3. Best Model:
+---
 
-The best-performing model is recorded in `models/best_model.txt`.
-Example Content:
+3. **Legjobb modell**:
+
+A legjobban teljesítő modell elérési útja rögzítésre kerül a `models/best_model.txt` fájlban.
+* Példa tartalom:
 `models/lenet_Adam_lr0.001_epochs10.h5`
-### Understanding the Outputs
-1. Evaluation Metrics:
 
-* Test Accuracy:
-* * Indicates how often the model correctly classifies test samples.
-* * Higher accuracy means better performance.
-* Test Loss:
-* * Measures the error in predictions.
-* * Lower values indicate more reliable predictions.
-2. Confusion Matrices:
+---
 
-* Rows: True labels (ground truth).
-* Columns: Predicted labels.
-* Diagonal values represent correctly classified samples, while off-diagonal values indicate misclassifications.
-* Use the heatmap to identify:
-* * Classes the model struggles with (e.g., high misclassification rates).
-* * Patterns in errors (e.g., confusion between similar digits).
+### A kimenetek értelmezése
 
-## 9. Usage 
-### GUI for Predictions
-The draw_and_predict.py script provides an interactive graphical user interface (GUI) for drawing and predicting handwritten digits. The script automatically uses the best-performing model identified during the evaluation phase.
-### Steps to Use
-1. Run `draw_and_predict.py`: `python -m src.draw_and_predict`
-2. Model Selection:
+1. **Kiértékelési mutatók**:
 
-* The script reads the path of the best-performing model from the file models/best_model.txt.
-* This ensures predictions are made using the most accurate model from the evaluation phase.
-3. Using the Canvas:
+* **Teszt pontosság**:
+* Jelzi, hogy a modell milyen gyakran osztályozza helyesen a tesztmintákat.
+* Magasabb pontosság jobb teljesítményt jelent.
+* **Teszt veszteség**:
+* A predikciók hibáját méri.
+* Alacsonyabb értékek megbízhatóbb predikciókat jeleznek.
 
-* A white canvas appears where you can draw a digit using your mouse.
-* The canvas supports freeform drawing; simply hold and drag the mouse to create a shape.
+2. **Confusion mátrixok**:
+
+* **Sorok**: Valós címkék (ground truth).
+* **Oszlopok**: Előre jelzett címkék.
+* **Átló értékei**: Helyesen osztályozott minták.
+* **Átlón kívüli értékek**: Hibás osztályozások.
+* A hőtérképek segítségével azonosítható:
+* Az osztályok, amelyekkel a modell küzd (pl. magas hibaarányok).
+* A hibák mintázatai (pl. hasonló számjegyek közötti összetévesztések).
+
+---
+
+## 9. Használat
+
+### Predikció GUI-val
+
+A `draw_and_predict.py` szkript egy interaktív grafikus felhasználói felületet (GUI) biztosít kézzel írott számjegyek rajzolására és predikciójára. A szkript automatikusan a legjobban teljesítő modellt használja, amelyet a kiértékelési fázis során azonosítottak.
+
+---
+
+### Használati lépések
+
+1. Futtasd a `draw_and_predict.py` szkriptet:
+`python -m src.draw_and_predict`
+
+2. **Modell kiválasztása**:
+* A szkript a `models/best_model.txt` fájlból olvassa be a legjobban teljesítő modell elérési útját.
+* Ez biztosítja, hogy a predikciókat a legpontosabb modell végezze.
+
+3. **A rajztábla használata**:
+* Egy fehér rajztábla jelenik meg, ahol egérrel rajzolhatsz számjegyeket.
+* Szabadkézi rajz támogatott; egyszerűen tartsd lenyomva az egeret, és húzd az alakzat megrajzolásához.
+
+![Rajztábla GUI](https://github.com/user-attachments/assets/20fd8732-33ff-4696-9785-8f217bc2ba4e)
+
+4. **A számjegy predikciója**:
+* Miután megrajzoltál egy számjegyet, kattints a **Predict** gombra.
+* A GUI feldolgozza a rajzodat, átméretezi 28x28 pixelre (hogy illeszkedjen a modell bemeneti méretéhez), és normalizálja a pixelértékeket.
+
+5. **Az eredmény megtekintése**:
+* Egy új ablak jelenik meg, amely a predikált számjegyet és az egyes osztályokhoz tartozó valószínűségeket mutatja.
+* Példa kimenet: `Predicted Digit: 5`
+
+![Predikció ablak](https://github.com/user-attachments/assets/38460277-331e-4352-8df2-e624e205cf36)
+
+6. **Rajztábla törlése**:
+* Új számjegy rajzolásához kattints a **Clear** gombra a rajztábla alaphelyzetbe állításához.
 
 
-![Screenshot 2024-12-04 012802](https://github.com/user-attachments/assets/20fd8732-33ff-4696-9785-8f217bc2ba4e)
+## 10. Eredmények
 
-4. Predict the Digit:
+### Áttekintés
+A projekt eredményei többféle konfigurációval betanított modellek teljesítményét tükrözik, beleértve az optimalizálókat, tanulási rátákat és epochok számát. Ezek az eredmények táblázatos és vizuális formában kerülnek összefoglalásra, betekintést nyújtva a betanítási folyamatba és a modellek kiértékelésébe.
 
-* Once you’ve drawn a digit, click the Predict button.
-* The GUI processes your drawing, resizes it to 28x28 pixels (matching the input size for the model), and normalizes the pixel values.
-5. View the Prediction:
+---
 
-* A new window pops up displaying the predicted digit along with the confidence level for each class.
-* Example Output: `Predicted Digit: 5`
+### Teljesítménymutatók
+A `results_summary.csv` fájlból összefoglalt kulcsmutatók a következők:
 
-![Screenshot 2024-12-04 012818](https://github.com/user-attachments/assets/38460277-331e-4352-8df2-e624e205cf36)
+1. **Pontosság**:
+   * A helyesen osztályozott tesztminták százalékos arányát mutatja.
+   * Magasabb érték jobb modellteljesítményt jelez.
+   * Példa: A 98%-os pontosság azt jelenti, hogy a modell 100 mintából 98-at helyesen osztályozott.
 
+2. **Veszteség**:
+   * A predikciók hibáját méri a tesztelés során.
+   * Alacsonyabb értékek megbízhatóbb predikciókat jeleznek.
+   * Példa: A 0.05-ös veszteség azt jelenti, hogy az átlagos predikciós hiba nagyon alacsony.
 
-6. Clear the Canvas:
+---
 
-* To draw a new digit, click the Clear button to reset the canvas.
-
-## 10. Results
-### Overview
-The results of the project capture the performance of multiple trained models, each with different configurations (optimizers, learning rates, and epochs). These results are summarized in both tabular and visual formats, providing insights into the training process and model evaluation
-
-### Performance Metrics
-The key metrics summarized from `results_summary.csv` are:
-
-1. Accuracy:
-
-* Represents the percentage of correctly classified test samples.
-* Higher values indicate better model performance.
-* Example: An accuracy of 98% means the model correctly classified 98 out of 100 test samples.
-2. Loss:
-
-* Measures the error in predictions during testing.
-* Lower values are better and indicate more reliable predictions.
-* Example: A loss of 0.05 means the average prediction error is very low.
-### Summary Table
-The following table summarizes the accuracy and loss for all trained models:
+### Összefoglaló táblázat
+Az alábbi táblázat összegzi az összes betanított modell pontosságát és veszteségét:
 <html xmlns:v="urn:schemas-microsoft-com:vml"
 xmlns:o="urn:schemas-microsoft-com:office:office"
 xmlns:x="urn:schemas-microsoft-com:office:excel"
@@ -552,107 +633,121 @@ lenet_RMSprop_lr0.0001_epochs10.h5 | RMSprop | 0.0001 | 10 | 97.85% | 0.0648
 </body>
 
 </html>
-_Note:_ Actual results may vary depending on the training environment.
+_Megjegyzés:_ Az eredmények eltérhetnek a betanítási környezettől függően.
 
-### Visual Results
-1. Training and Validation Plots:
+---
 
-* Each model’s training process is visualized with plots showing:
-* * Accuracy vs. Epochs:
-* * * Helps determine how well the model learns over time.
-* * * Steady improvement in accuracy indicates effective learning.
-* * Loss vs. Epochs:
-* * * Shows the reduction in error during training.
-* * * A decreasing loss indicates the model is improving.
-* Example Plot:
+### Vizuális eredmények
+1. **Betanítási és validációs grafikonok**:
+   * Minden modell betanítási folyamata vizualizálásra kerül, a következő mutatókat ábrázolva:
+     * **Pontosság az epochok függvényében**:
+       * Megmutatja, hogy a modell mennyire tanul hatékonyan idővel.
+       * A pontosság egyenletes javulása hatékony tanulást jelez.
+     * **Veszteség az epochok függvényében**:
+       * Ábrázolja a hiba csökkenését a betanítás során.
+       * A csökkenő veszteség a modell fejlődését jelzi.
+   * Példa grafikon:
 
 ![image](https://github.com/user-attachments/assets/963dec44-52ce-4d6e-b1ff-f75288ed983d)
 
-2. Confusion Matrix:
-
-* A confusion matrix provides a detailed view of the model’s predictions:
-* * Rows: True labels (actual digits in the test set).
-* * Columns: Predicted labels (model’s output).
-* * Diagonal Values: Correct classifications.
-* * Off-Diagonal Values: Misclassifications.
-* Example Confusion Matrix:
+2. **Confusion mátrix**:
+   * A confusion mátrix részletesen bemutatja a modell predikcióit:
+     * **Sorok**: Valós címkék (tesztkészlet tényleges értékei).
+     * **Oszlopok**: Predikált címkék (a modell kimenete).
+     * **Átlóértékek**: Helyes osztályozások.
+     * **Átlón kívüli értékek**: Hibás osztályozások.
+   * Példa confusion mátrix:
 ![image](https://github.com/user-attachments/assets/ed5fb17c-3165-407b-8511-b6f4ab8c7219)
 
 
-### Interpretation of Results
-1. Training Behavior:
+### Az eredmények értelmezése
 
-* High Accuracy and Low Loss:
-* * Indicates the model is learning effectively and generalizing well to unseen data.
-* Large Gap Between Training and Validation Metrics:
-* * Suggests potential overfitting. Solutions include reducing epochs or adding regularization.
-2. Confusion Matrix Insights:
+1. **Betanítási viselkedés**:
+   * **Magas pontosság és alacsony veszteség**:
+     * Azt jelzi, hogy a modell hatékonyan tanul és jól általánosít új adatokra.
+   * **Nagy eltérés a betanítási és validációs mutatók között**:
+     * Túltanulásra utalhat. Megoldások: az epochok számának csökkentése vagy regularizáció hozzáadása.
 
-* Diagonal Dominance:
-* * High values along the diagonal indicate the model correctly classifies most samples.
-* Misclassification Trends:
-* * Specific rows with significant off-diagonal values suggest confusion between certain digits.
-* * Example: Digit "4" often misclassified as "9" due to visual similarity.
-3. Comparison of Configurations:
+2. **Zavaró mátrix megfigyelések**:
+   * **Átló dominanciája**:
+     * Magas értékek az átló mentén azt jelzik, hogy a modell a minták többségét helyesen osztályozza.
+   * **Hibás osztályozások trendjei**:
+     * Konkrét sorokban jelentős átlón kívüli értékek bizonyos számjegyek közötti összetévesztésre utalnak.
+     * Példa: A "4" számjegy gyakran összetéveszthető a "9"-essel a vizuális hasonlóság miatt.
 
-* Optimizer Performance:
-* * Adam consistently achieves high accuracy due to its adaptive learning rates.
-* * SGD may perform worse unless tuned carefully.
-* Learning Rate Impact:
-* * Higher rates (e.g., 0.01) may converge faster but risk instability.
-* * Lower rates (e.g., 0.0001) ensure stable convergence but require more epochs.
-* Epochs:
-* * Models trained for 10 epochs generally outperform those trained for 5, indicating more training is beneficial within this scope.
-### Conclusion
-The results demonstrate the effectiveness of the LeNet architecture for classifying handwritten digits. The best model achieved:
+3. **Konfigurációk összehasonlítása**:
+   * **Optimalizálók teljesítménye**:
+     * Az Adam optimalizáló az adaptív tanulási ráták miatt következetesen magas pontosságot ér el.
+     * Az SGD gyengébb eredményeket mutathat gondos hangolás nélkül.
+   * **Tanulási ráták hatása**:
+     * Magasabb ráták (pl. 0.01) gyorsabban konvergálhatnak, de instabilitás kockázatával.
+     * Alacsonyabb ráták (pl. 0.0001) stabil konvergenciát biztosítanak, de több epochot igényelhetnek.
+   * **Epochok**:
+     * A 10 epochon betanított modellek általában felülmúlják az 5 epochosakat, jelezve, hogy több betanítás hasznos lehet ezen a szinten belül.
 
-* Test Accuracy: 98.21%
-* Test Loss: 0.0567
-Key takeaways include:
+---
 
-* Optimizers like Adam and RMSprop deliver consistently high performance.
-* Fine-tuning hyperparameters (e.g., learning rate and epochs) can significantly impact model accuracy.
+### Következtetés
+Az eredmények igazolják a LeNet architektúra hatékonyságát a kézzel írott számjegyek osztályozásában. A legjobb modell elérte:
+* **Teszt pontosság**: 98.21%
+* **Teszt veszteség**: 0.0567
 
-## 11. Appendices
-### Troubleshooting
-1. Dependency Issues:
+**Fő tanulságok**:
+* Az Adam és RMSprop optimalizálók következetesen magas teljesítményt nyújtanak.
+* A hiperparaméterek finomhangolása (pl. tanulási ráta és epochok száma) jelentősen befolyásolhatja a modell pontosságát.
+## 11. Függelék
 
-* Symptom: `ModuleNotFoundError` or incorrect versions of libraries.
-* Solution:
-* * Ensure the virtual environment is activated:  `.venv\Scripts\activate  # On Windows` or `source .venv/bin/activate  # On macOS/Linux`
-* * Verify installed packages: `pip list`
-* * Reinstall dependencies if needed: `pip install -r requirements.txt`
-2. Data File Errors:
+### Hibajavítási útmutató
 
-* Symptom: FileNotFoundError when accessing `.npy` or dataset files.
-* Solution:
-* * Verify the dataset files are located in the correct directory: `data/independent_test_set/`
-* * If files are missing, re-run the preprocessing script: `python -m src.process_emnist`
-3. Script Crashes or Unexpected Behavior:
+1. **Függőséggel kapcsolatos problémák**:
 
-* Symptom: Scripts fail mid-run or output unexpected results.
-* Solution:
-* * Ensure all datasets are reshaped to the required dimensions (28x28x1).
-* * Confirm that model checkpoints correspond to the expected architecture.
-4. GUI Doesn’t Open:
+* **Tünet**: `ModuleNotFoundError` vagy a könyvtárak helytelen verziói.
+* **Megoldás**:
+  * Győződj meg arról, hogy az virtuális környezet aktív:
+    * Windows: `.venv\Scripts\activate`
+    * macOS/Linux: `source .venv/bin/activate`
+  * Ellenőrizd a telepített csomagokat: `pip list`
+  * Ha szükséges, telepítsd újra a függőségeket: `pip install -r requirements.txt`
 
-* Symptom: draw_and_predict.py doesn’t launch the GUI.
-* Solution:
-* * Ensure tkinter is installed in your Python environment: `pip install tk`
-* * Check for compatibility issues with your operating system.
+2. **Adatfájllal kapcsolatos hibák**:
 
-## Command Summary
-To execute the project step-by-step, follow this sequence of commands:
-1. Activate the virtual environment: `.venv\Scripts\activate  # On Windows` or `source .venv/bin/activate  # On macOS/Linux`
+* **Tünet**: `FileNotFoundError`, amikor `.npy` vagy más adatfájlokat próbál elérni.
+* **Megoldás**:
+  * Ellenőrizd, hogy az adatfájlok a megfelelő könyvtárban találhatóak: `data/independent_test_set/`
+  * Ha hiányoznak a fájlok, futtasd újra az előfeldolgozó szkriptet: `python -m src.process_emnist`
 
-1. Install dependencies: `pip install -r requirements.txt`
+3. **Szkriptek összeomlása vagy váratlan viselkedése**:
 
-1. Preprocess the EMNIST dataset: `python -m src.process_emnist`
+* **Tünet**: A szkriptek futás közben leállnak, vagy váratlan eredményeket adnak.
+* **Megoldás**:
+  * Győződj meg arról, hogy az összes adat helyesen van átméretezve a szükséges dimenziókra (28x28x1).
+  * Ellenőrizd, hogy a modell ellenőrző pontjai megfelelnek a várt architektúrának.
 
-1. Train models with multiple configurations: `python -m src.main`
+4. **GUI nem nyílik meg**:
 
-1. Fine-tune a pre-trained model: `python -m src.fine_tune`
+* **Tünet**: A `draw_and_predict.py` szkript nem indítja el a GUI-t.
+* **Megoldás**:
+  * Ellenőrizd, hogy a tkinter telepítve van-e a Python környezetedben: `pip install tk`
+  * Győződj meg arról, hogy nincs kompatibilitási probléma az operációs rendszereddel.
 
-1. Evaluate all trained models: `python -m src.model_evaluator`
+---
 
-1. Launch the GUI for predictions: `python -m src.draw_and_predict`
+## Parancsok összegzése
+
+A projekt lépésről lépésre történő végrehajtásához kövesd az alábbi parancsokat:
+
+1. Aktiváld a virtuális környezetet:
+   * Windows: `.venv\Scripts\activate`
+   * macOS/Linux: `source .venv/bin/activate`
+
+1. Telepítsd a függőségeket: `pip install -r requirements.txt`
+
+1. Az EMNIST adathalmaz előfeldolgozása: `python -m src.process_emnist`
+
+1. Modellek betanítása különböző konfigurációkkal: `python -m src.main`
+
+1. Előre betanított modell finomhangolása: `python -m src.fine_tune`
+
+1. Az összes betanított modell kiértékelése: `python -m src.model_evaluator`
+
+1. GUI indítása a predikciókhoz: `python -m src.draw_and_predict`
