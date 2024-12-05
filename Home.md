@@ -164,8 +164,6 @@ A LeNet architektúra, amelyet a `LeNetModel.py` tartalmaz, egy klasszikus konvo
 
 ---
 
-Folytassam a **6. Betanítás** szakaszával ugyanezen formázásban?
-
 ## 6. Betanítás
 
 A betanítási folyamatot a `main.py` szkript hajtja végre, amely szisztematikusan teszteli a hiperparaméterek különböző konfigurációit, például az optimalizálókat, tanulási rátákat és epochok számát. Az alábbiakban részletezzük a betanítási szakasz lépéseit.
